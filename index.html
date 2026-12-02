@@ -44,6 +44,30 @@ label{font-size:14px;color:var(--muted)}
 </head>
 <body>
 <h1>🐴 Hovjournal</h1>
+ <div class="dashboard">
+
+  <div class="stat-card">
+    <h3>🐴 Hästar</h3>
+    <span id="statHorses">0</span>
+  </div>
+
+  <div class="stat-card">
+    <h3>⚠️ Kommande</h3>
+    <span id="statReminders">0</span>
+  </div>
+
+  <div class="stat-card">
+    <h3>📜 Historik</h3>
+    <span id="statHistory">0</span>
+  </div>
+
+  <div class="stat-card">
+    <h3>☁️ Molnstatus</h3>
+    <span id="cloudStatus">Offline</span>
+  </div>
+
+</div>
+
 <!-- LOGGA: ersätt nästa rad med din egen <img class="logo" ...>-rad från din gamla fil -->
 <img class="https://robinaxen-sudo.github.io/Hovjournal/IMG_3846.jpeg" alt="Ringstad Stallarna" src="" onerror="this.style.display='none'">
 
@@ -359,6 +383,7 @@ function load2(){data.settings=Object.assign({checkInt:6,shoeInt:8,notif:false,d
 ☁️ Hämta från molnet
 </button>
 
+
  
 // Inställningar
 setShoe.onchange=()=>{data.settings.shoeInt=Math.max(1,parseInt(setShoe.value)||8);save();render()};
@@ -382,11 +407,12 @@ function notify(){
  const r=reminders();if(!r.length)return;
  try{new Notification('Hovjournal',{body:r.map(x=>`${x.horse} - ${x.txt}`).join('\n')})}catch(e){}
 }
+document.getElementById('cloudSave').onclick = saveToCloud;
 
 load();save();render();notify();
 </script>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">\</script>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-@2js">\</script>
 
 <script>
 const SUPABASE_URL = "https://mrtcqpojaqqqwfvyqqzz.supabase.co";
