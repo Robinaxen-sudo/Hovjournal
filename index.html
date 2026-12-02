@@ -109,6 +109,28 @@ label{font-size:14px;color:var(--muted)}
 </div>
 
 <script>
+ async function saveToCloud(){
+
+  const backupData = {
+    user_id: "robin",
+    data: data
+  };
+
+  const { error } = await supabase
+    .from("hovjournal_backup")
+    .upsert(backupData,{
+      onConflict:"user_id"
+    });
+
+  if(error){
+    alert("Fel vid molnsparning");
+    console.error(error);
+  }else{
+    alert("✅ Sparad i molnet");
+  }
+}
+
+ 
 const KEY='hovjournal_v1';
 const CHECK_WEEKS=6;
 const DAY=86400000;
@@ -329,6 +351,15 @@ bkFile.onchange=()=>{
 };
 function load2(){data.settings=Object.assign({checkInt:6,shoeInt:8,notif:false,dark:false},data.settings||{})}
 
+ <button class="btn" id="cloudSave">
+☁️ Spara i molnet
+</button>
+
+<button class="btn" id="cloudLoad">
+☁️ Hämta från molnet
+</button>
+
+ 
 // Inställningar
 setShoe.onchange=()=>{data.settings.shoeInt=Math.max(1,parseInt(setShoe.value)||8);save();render()};
 setDark.onchange=()=>{data.settings.dark=setDark.checked;save();renderSettings()};
@@ -354,5 +385,19 @@ function notify(){
 
 load();save();render();notify();
 </script>
+
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">\</script>
+
+<script>
+const SUPABASE_URL = "https://mrtcqpojaqqqwfvyqqzz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ob6yF7fTC-ZUAG8Z16c1ZQ__tsG9IIy";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+
+ 
 </body>
 </html>
