@@ -410,8 +410,33 @@ function notify(){
 document.getElementById('cloudSave').onclick = saveToCloud;
 document.getElementById('cloudLoad').onclick = loadFromCloud;
 
+async function loadFromCloud(){
 
-load();save();render();notify();
+  const { data: cloudData, error } =
+    await supabase
+      .from("hovjournal_backup")
+      .select("*")
+      .eq("user_id","robin")
+      .single();
+
+  if(error){
+    alert("Ingen backup hittades");
+    return;
+  }
+
+  data = cloudData.data;
+
+  save();
+  render();
+
+  alert("✅ Backup återställd");
+}
+
+load();
+save();
+render();
+notify();
+ 
 </script>
 
  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-@2js">\</script>
