@@ -408,6 +408,8 @@ function notify(){
  try{new Notification('Hovjournal',{body:r.map(x=>`${x.horse} - ${x.txt}`).join('\n')})}catch(e){}
 }
 document.getElementById('cloudSave').onclick = saveToCloud;
+document.getElementById('cloudLoad').onclick = loadFromCloud;
+
 
 load();save();render();notify();
 </script>
