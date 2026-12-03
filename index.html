@@ -2,504 +2,281 @@
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hovjournal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hovjournal 2.0</title>
+
 <style>
-</style>
-
-
-:root{--bg:#fff;--card:#ececec;--field:#fafafa;--line:#cfcfcf;--text:#1c1c1c;--muted:#666;--btn:#2d6cdf;--red:#c92a2a;--yellow:#b07a00;--green:#2b8a3e}
-body.dark{--bg:#121212;--card:#2a2a2a;--field:#1c1c1c;--line:#444;--text:#f2f2f2;--muted:#aaa;--red:#ff6b6b;--yellow:#ffd43b;--green:#51cf66}
-*{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);max-width:900px;margin:auto;padding:15px}
-h1{text-align:center;margin:10px 0 8px}
-.logo{display:block;width:130px;height:130px;margin:0 auto 18px;border-radius:50%}
-.section{background:var(--card);padding:15px;border-radius:12px;margin-bottom:15px}
-h2{margin-top:0;font-size:20px}
-.horse{border-top:1px solid var(--line);padding:10px 0}
-.btn{background:var(--btn);color:#fff;border:none;padding:10px 14px;border-radius:8px;font-size:15px;cursor:pointer;margin:2px 4px 2px 0}
-.btn.gray{background:#6b6b6b}.btn.danger{background:#c92a2a}
-.btn:disabled{opacity:.35;cursor:default}
-.red{color:var(--red)}.yellow{color:var(--yellow)}.green{color:var(--green)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
-details{margin-top:8px}summary{cursor:pointer;padding:6px 0}
-input,select{width:100%;padding:10px;margin:4px 0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--text);font-size:16px}
-label{font-size:14px;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:140px}
-.setting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
-.setting input{width:auto;margin:0}.setting input[type=number]{width:80px}
-.muted{color:var(--muted);font-size:14px}
-.rem{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
-.rem p{margin:4px 0}.rem:last-of-type{border-bottom:none}
-.rbtns{white-space:nowrap}.rbtns .btn{padding:6px 10px;font-size:14px}
-.linkbtn{background:none;border:none;color:var(--btn);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
-.hidden{display:none}
-.datefield{margin:6px 0}
-.datefield input{margin:2px 0 4px;max-width:220px}
-.movebtns{margin:6px 0}
-@media print{
- body,body.dark{--bg:#fff;--card:#fff;--text:#000;--line:#999;background:#fff;color:#000}
- .noprint,.btn{display:none!important}
- .section{background:#fff}
+:root{
+  --bg:#0f1115;
+  --card:#181b1f;
+  --card-hover:#20242b;
+  --gold:#d4af37;
+  --text:#ffffff;
+  --muted:#9ea4ae;
+  --line:#2f343d;
+  --green:#35c759;
 }
 
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  padding-bottom:90px;
+}
+
+.container{
+  max-width:700px;
+  margin:auto;
+  padding:20px;
+}
+
+.hero{
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:32px;
+  color:var(--gold);
+}
+
+.hero p{
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid rgba(212,175,55,.15);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.stat-value{
+  font-size:32px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+.section-title{
+  margin:25px 0 15px;
+  font-size:20px;
+}
+
+.horse-card{
+  background:var(--card);
+  border:1px solid rgba(212,175,55,.15);
+  border-radius:20px;
+  padding:18px;
+  margin-bottom:15px;
+}
+
+.horse-name{
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+
+.status{
+  color:var(--green);
+  margin-bottom:12px;
+}
+
+.info{
+  color:var(--muted);
+  margin:5px 0;
+}
+
+.action-btn{
+  width:100%;
+  background:var(--gold);
+  color:#000;
+  border:none;
+  border-radius:15px;
+  padding:15px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+.timeline-item{
+  background:var(--card);
+  border-left:4px solid var(--gold);
+  padding:15px;
+  margin-bottom:12px;
+  border-radius:0 15px 15px 0;
+}
+
+.timeline-date{
+  color:var(--gold);
+  font-size:14px;
+  margin-bottom:5px;
+}
+
+.timeline-title{
+  font-weight:bold;
+}
+
+.timeline-text{
+  color:var(--muted);
+  margin-top:5px;
+}
+
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:#16191d;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-around;
+  padding:12px 0;
+}
+
+.nav-item{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.nav-icon{
+  font-size:22px;
+  display:block;
+  margin-bottom:4px;
+}
+
+@media (max-width:600px){
+
+  .dashboard{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .hero h1{
+    font-size:28px;
+  }
+
+}
 </style>
 </head>
+
 <body>
+
+<div class="container">
+
+<div class="hero">
 <h1>🐴 Hovjournal</h1>
- <div class="dashboard">
+<p>Välkommen till Hovjournal 2.0</p>
+</div>
 
-  <div class="stat-card">
-    <div class="stat-icon">🐴</div>
-    <div class="stat-number" id="statHorses">0</div>
-    <div class="stat-label">Hästar</div>
-  </div>
+<div class="dashboard">
 
-  <div class="stat-card">
-    <div class="stat-icon">⚠️</div>
-    <div class="stat-number" id="statReminders">0</div>
-    <div class="stat-label">Påminnelser</div>
-  </div>
+<div class="card">
+<div class="stat-label">Hästar</div>
+<div class="stat-value">12</div>
+</div>
 
-  <div class="stat-card">
-    <div class="stat-icon">📜</div>
-    <div class="stat-number" id="statHistory">0</div>
-    <div class="stat-label">Registreringar</div>
-  </div>
+<div class="card">
+<div class="stat-label">Kommande</div>
+<div class="stat-value">3</div>
+</div>
 
-  <div class="stat-card">
-    <div class="stat-icon">☁️</div>
-    <div class="stat-number">✓</div>
-    <div class="stat-label">Molnbackup</div>
-  </div>
+<div class="card">
+<div class="stat-label">Nästa åtgärd</div>
+<div class="stat-value">4d</div>
+</div>
+
+<div class="card">
+<div class="stat-label">Molnstatus</div>
+<div class="stat-value">✓</div>
+</div>
 
 </div>
 
- <div class="dashboard">
+<h2 class="section-title">🐴 Hästar</h2>
 
-  <div class="stat-card">
-    <h3>🐴 Hästar</h3>
-    <span id="statHorses">0</span>
-  </div>
-
-  <div class="stat-card">
-    <h3>⚠️ Kommande</h3>
-    <span id="statReminders">0</span>
-  </div>
-
-  <div class="stat-card">
-    <h3>📜 Historik</h3>
-    <span id="statHistory">0</span>
-  </div>
-
-  <div class="stat-card">
-    <h3>☁️ Molnstatus</h3>
-    <span id="cloudStatus">Offline</span>
-  </div>
-
+<div class="horse-card">
+<div class="horse-name">BELLA</div>
+<div class="status">🟢 Status OK</div>
+<div class="info">📅 Nästa skoning: 12 dec</div>
+<div class="info">🔍 Hovkontroll: 18 dec</div>
 </div>
 
-<!-- LOGGA: ersätt nästa rad med din egen <img class="logo" ...>-rad från din gamla fil -->
-<img class="https://robinaxen-sudo.github.io/Hovjournal/IMG_3846.jpeg" alt="Ringstad Stallarna" src="" onerror="this.style.display='none'">
-
-<div class="section">
-<h2>🔔 Påminnelser</h2>
-<div id="reminders"></div>
+<div class="horse-card">
+<div class="horse-name">STORM</div>
+<div class="status">🟢 Status OK</div>
+<div class="info">📅 Nästa skoning: 15 dec</div>
+<div class="info">🔍 Hovkontroll: 21 dec</div>
 </div>
 
-<div class="section noprint">
-<h2>🐴 Hästar</h2>
-<div id="horses"></div>
-<form id="addHorse" style="margin-top:12px">
-<label for="newName">Lägg till häst</label>
-<div class="row"><div><input id="newName" placeholder="Hästens namn" required></div><div style="flex:0"><button class="btn" type="submit">+ Häst</button></div></div>
-</form>
-</div>
-
-<div class="section hidden noprint" id="regBox">
-<h2>➕ Ny registrering – <span id="regHorseName"></span></h2>
-<form id="regForm">
-<div class="row">
-<div><label>Datum</label><input type="date" id="regDate" required></div>
-<div><label>Händelse</label>
-<select id="regType">
-<option>Skodd runtom</option><option>Skodd fram</option><option>Barfota</option><option>Verkning</option><option>Hovkontroll</option>
-</select></div>
-</div>
-<div class="row">
-<div><label>Veckor till nästa skoning/verkning</label><input type="number" min="1" id="regShoeInt"></div>
-</div>
-<button class="btn" type="submit">Spara</button>
-<button class="btn gray" type="button" id="regCancel">Avbryt</button>
-</form>
-</div>
-
-<div class="section">
-<h2>📜 Historik</h2>
-<div id="history"></div>
-</div>
-
-<div class="section noprint">
-<h2>📄 Exportera historik</h2>
-<button class="btn" id="expPdf">PDF</button>
-<button class="btn" id="expCsv">Excel/CSV</button>
-<button class="btn" id="expJson">JSON</button>
-<p class="muted">PDF: välj "Spara som PDF" i utskriftsrutan.</p>
-</div>
-
-<div class="section noprint">
-<h2>💾 Backup</h2>
-<button class="btn" id="bkCreate">Skapa backup</button>
-<button class="btn" id="bkRestore">Återställ backup</button>
-<input type="file" id="bkFile" accept=".json,application/json" class="hidden">
-<p>Senaste backup: <span id="lastBackup">-</span></p>
-</div>
-
-<div class="section noprint">
-<h2>⚙️ Inställningar</h2>
-<div class="setting"><span>Standardintervall skoning (veckor)</span><input type="number" min="1" id="setShoe"></div>
-<div class="setting"><span>Notiser</span><input type="checkbox" id="setNotif"></div>
-<div class="setting"><span>Mörkt tema</span><input type="checkbox" id="setDark"></div>
-<button class="btn danger" id="clearAll">Rensa all data</button>
-</div>
-
-<script>
- async function saveToCloud(){
-
-  const backupData = {
-    user_id: "robin",
-    data: data
-  };
-
-  const { error } = await supabase
-    .from("hovjournal_backup")
-    .upsert(backupData,{
-      onConflict:"user_id"
-    });
-
-  if(error){
-    alert("Fel vid molnsparning");
-    console.error(error);
-  }else{
-    alert("✅ Sparad i molnet");
-  }
-}
-
- 
-const KEY='hovjournal_v1';
-const CHECK_WEEKS=6;
-const DAY=86400000;
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const pad=n=>String(n).padStart(2,'0');
-const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
-function addDays(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
-const diffDays=s=>Math.round((parse(s)-today())/DAY);
-
-function defaults(){
- const d={settings:{checkInt:6,shoeInt:8,notif:false,dark:false},horses:[],history:[],dismissed:[],lastBackup:null};
- d.horses.push({id:uid(),name:'Bella',checkInt:6,shoeInt:8,lastDate:'2026-10-15',lastType:'Skodd runtom',nextCheck:'2026-11-26',nextShoe:'2026-12-10'});
- d.history.push({id:uid(),date:'2026-10-15',horseId:d.horses[0].id,horse:'Bella',event:'Skodd runtom'});
- return d;
-}
-let data;
-function load(){
- try{const r=localStorage.getItem(KEY);data=r?JSON.parse(r):defaults()}catch(e){data=defaults()}
- data.settings=Object.assign({checkInt:6,shoeInt:8,notif:false,dark:false},data.settings||{});
- data.horses=data.horses||[];data.history=data.history||[];data.dismissed=data.dismissed||[];
-}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('Kunde inte spara data i webbläsaren.')}}
-
-function dueText(label,date){
- const n=diffDays(date);
- if(n<0)return{cls:'red',txt:`${label} försenad med ${-n} ${-n===1?'dag':'dagar'}`,n};
- if(n===0)return{cls:'red',txt:`${label} idag`,n};
- if(n<=7)return{cls:'yellow',txt:`${label} om ${n} ${n===1?'dag':'dagar'}`,n};
- return null;
-}
-function reminders(includeDismissed){
- const out=[];
- data.horses.forEach(h=>{
-  [['Hovkontroll',h.nextCheck],['Skoning/verkning',h.nextShoe]].forEach(([l,d])=>{
-   if(!d)return;
-   const key=h.id+'|'+l+'|'+d;
-   if(!includeDismissed&&data.dismissed.includes(key))return;
-   const r=dueText(l,d);if(r)out.push({...r,horse:h.name,label:l,date:d,key});
-  });
- });
- return out.sort((a,b)=>a.n-b.n);
-}
-function horseStatus(h){
- const ds=[h.nextCheck,h.nextShoe].filter(Boolean).map(diffDays);
- if(!ds.length)return['yellow','Ingen planering'];
- const m=Math.min(...ds);
- if(m<0)return['red','Försenad'];
- if(m<=7)return['yellow','Snart dags'];
- return['green','OK'];
-}
-function renderReminders(){
- const r=reminders();
- const hidden=reminders(true).length-r.length;
- let html=r.length?r.map(x=>`<div class="rem"><p class="${x.cls}">${esc(x.horse)} - ${esc(x.txt)}</p><span class="rbtns noprint"><button class="btn" data-rcal="${esc(x.key)}">📅 Kalender</button><button class="btn gray" data-rdel="${esc(x.key)}">✕ Ta bort</button></span></div>`).join(''):'<p class="green">Inga aktuella påminnelser.</p>';
- if(hidden>0)html+=`<button class="linkbtn noprint" id="rShow">Visa borttagna påminnelser (${hidden})</button>`;
- document.getElementById('reminders').innerHTML=html;
-}
-const openHorses=new Set();
-document.getElementById('horses').addEventListener('toggle',e=>{
- const d=e.target;if(!d.dataset||!d.dataset.id)return;
- if(d.open)openHorses.add(d.dataset.id);else openHorses.delete(d.dataset.id);
-},true);
-function renderHorses(){
- const el=document.getElementById('horses');
- if(!data.horses.length){el.innerHTML='<p class="muted">Inga hästar tillagda än.</p>';return}
- const last=data.horses.length-1;
- el.innerHTML=data.horses.map((h,i)=>{
-  const [c,t]=horseStatus(h);
-  return `<details data-id="${h.id}" ${openHorses.has(h.id)?'open':''}><summary><strong>${esc(h.name)}</strong></summary><div class="horse">
-  <p>Senast: ${h.lastDate?esc(h.lastDate):'-'}</p>
-  <p>Typ: ${h.lastType?esc(h.lastType):'-'}</p>
-  <p>Hovkontroll: ${h.nextCheck?esc(h.nextCheck):'-'} <span class="muted">(fast, ${CHECK_WEEKS} veckor)</span></p>
-  <div class="datefield"><label>Nästa skoning/verkning</label><input type="date" data-ns="${h.id}" value="${esc(h.nextShoe||'')}"></div>
-  <p class="${c}">Status: ${t}</p>
-  <div class="movebtns">
-  <button class="btn gray" data-up="${h.id}" ${i===0?'disabled':''}>▲ Flytta upp</button>
-  <button class="btn gray" data-down="${h.id}" ${i===last?'disabled':''}>▼ Flytta ner</button>
-  </div>
-  <button class="btn" data-reg="${h.id}">+ Ny registrering</button>
-  <button class="btn gray" data-del="${h.id}">Ta bort häst</button>
-  </div></details>`}).join('');
-}
-function renderHistory(){
- const rows=[...data.history].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('history').innerHTML=rows.length?
- `<table><tr><th>Datum</th><th>Häst</th><th>Händelse</th><th class="noprint"></th></tr>`+
- rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.horse)}</td><td>${esc(r.event)}</td><td class="noprint"><button class="btn gray" data-hdel="${r.id}">✕</button></td></tr>`).join('')+`</table>`:
- '<p class="muted">Ingen historik ännu.</p>';
-}
-function renderSettings(){
- const s=data.settings;
- setShoe.value=s.shoeInt;setNotif.checked=!!s.notif;setDark.checked=!!s.dark;
- document.body.classList.toggle('dark',!!s.dark);
- lastBackup.textContent=data.lastBackup?new Date(data.lastBackup).toLocaleString('sv-SE'):'-';
-}
-function render(){
-
- document.getElementById('statHorses').textContent =
- data.horses.length;
-
- document.getElementById('statReminders').textContent =
- reminders().length;
-
- document.getElementById('statHistory').textContent =
- data.history.length;
-
- renderReminders();
- renderHorses();
- renderHistory();
- renderSettings();
-
-}
-
-
-// Lägg till häst
-addHorse.addEventListener('submit',e=>{
- e.preventDefault();
- const name=newName.value.trim();if(!name)return;
- data.horses.push({id:uid(),name,checkInt:data.settings.checkInt,shoeInt:data.settings.shoeInt,lastDate:'',lastType:'',nextCheck:'',nextShoe:''});
- newName.value='';save();render();
-});
-// Klick i hästlistan
-horses.addEventListener('click',e=>{
- const btn=e.target.closest('button');if(!btn)return;
- const reg=btn.dataset.reg,del=btn.dataset.del,up=btn.dataset.up,down=btn.dataset.down;
- if(up||down){
-  const id=up||down;
-  const i=data.horses.findIndex(x=>x.id===id);if(i<0)return;
-  const j=up?i-1:i+1;
-  if(j<0||j>=data.horses.length)return;
-  const tmp=data.horses[i];data.horses[i]=data.horses[j];data.horses[j]=tmp;
-  save();renderHorses();return;
- }
- if(reg){
-  const h=data.horses.find(x=>x.id===reg);if(!h)return;
-  regBox.dataset.id=reg;regHorseName.textContent=h.name;
-  regDate.value=iso(today());regType.selectedIndex=0;
-  regShoeInt.value=h.shoeInt||data.settings.shoeInt;
-  regBox.classList.remove('hidden');regBox.scrollIntoView({behavior:'smooth'});
- }
- if(del){
-  const h=data.horses.find(x=>x.id===del);
-  if(h&&confirm(`Ta bort ${h.name}? Historiken för hästen behålls.`)){data.horses=data.horses.filter(x=>x.id!==del);save();render()}
- }
-});
-// Redigera nästa datum för hovkontroll / skoning
-horses.addEventListener('change',e=>{
- const t=e.target;
- const idS=t.dataset.ns;
- if(!idS)return;
- const h=data.horses.find(x=>x.id===idS);if(!h)return;
- h.nextShoe=t.value;
- save();renderReminders();renderHorses();
-});
-regCancel.addEventListener('click',()=>regBox.classList.add('hidden'));
-regForm.addEventListener('submit',e=>{
- e.preventDefault();
- const h=data.horses.find(x=>x.id===regBox.dataset.id);if(!h)return;
- const date=regDate.value,type=regType.value;
- const ci=CHECK_WEEKS;
- const si=Math.max(1,parseInt(regShoeInt.value)||data.settings.shoeInt);
- h.checkInt=ci;h.shoeInt=si;
- h.nextCheck=iso(addDays(parse(date),ci*7));
- if(type!=='Hovkontroll'){h.lastDate=date;h.lastType=type;h.nextShoe=iso(addDays(parse(date),si*7))}
- else if(!h.lastDate||date>=h.lastDate){h.lastDate=date;h.lastType=type}
- data.history.push({id:uid(),date,horseId:h.id,horse:h.name,event:type==='Hovkontroll'?'Hovkontroll utförd':type});
- save();regBox.classList.add('hidden');render();notify();
-});
-document.getElementById('history').addEventListener('click',e=>{
- const id=e.target.dataset.hdel;
- if(id&&confirm('Ta bort raden från historiken?')){data.history=data.history.filter(x=>x.id!==id);save();renderHistory()}
-});
-
-// Påminnelser: ta bort / kalender
-const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-function addToCalendar(x){
- let d=parse(x.date);if(d<today())d=today();
- const ymd=dt=>dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate());
- const n=new Date();
- const stamp=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+'T'+pad(n.getUTCHours())+pad(n.getUTCMinutes())+pad(n.getUTCSeconds())+'Z';
- const title=`${x.horse} - ${x.label}`;
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hovjournal//SV','CALSCALE:GREGORIAN','METHOD:PUBLISH',
-  'BEGIN:VEVENT','UID:'+uid()+'@hovjournal','DTSTAMP:'+stamp,
-  'DTSTART;VALUE=DATE:'+ymd(d),'DTEND;VALUE=DATE:'+ymd(addDays(d,1)),
-  'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc('Påminnelse från Hovjournal'+(x.date!==iso(d)?' (ursprungligt datum '+x.date+')':'')),
-  'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-PT15H','END:VALARM',
-  'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n';
- download('hovkalender_'+x.horse.replace(/[^\wåäöÅÄÖ-]+/g,'_')+'_'+ymd(d)+'.ics',ics,'text/calendar;charset=utf-8');
-}
-document.getElementById('reminders').addEventListener('click',e=>{
- const del=e.target.dataset.rdel,cal=e.target.dataset.rcal;
- if(del){data.dismissed.push(del);save();renderReminders()}
- if(cal){const x=reminders().find(r=>r.key===cal);if(x)addToCalendar(x)}
- if(e.target.id==='rShow'){
-  if(confirm('Visa alla borttagna påminnelser igen?')){data.dismissed=[];save();renderReminders()}
- }
-});
-
-// Export
-function download(name,content,type){
- const b=new Blob([content],{type});const a=document.createElement('a');
- a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();
- setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
-}
-const sorted=()=>[...data.history].sort((a,b)=>b.date.localeCompare(a.date));
-expCsv.onclick=()=>{
- const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
- const csv='\uFEFF'+['Datum;Häst;Händelse',...sorted().map(r=>[r.date,q(r.horse),q(r.event)].join(';'))].join('\r\n');
- download('hovjournal_historik.csv',csv,'text/csv;charset=utf-8');
-};
-expJson.onclick=()=>download('hovjournal_historik.json',JSON.stringify(sorted(),null,2),'application/json');
-expPdf.onclick=()=>window.print();
-
-// Backup
-bkCreate.onclick=()=>{
- data.lastBackup=new Date().toISOString();save();renderSettings();
- download(`hovjournal_backup_${iso(today())}.json`,JSON.stringify(data,null,2),'application/json');
-};
-bkRestore.onclick=()=>bkFile.click();
-bkFile.onchange=()=>{
- const f=bkFile.files[0];if(!f)return;
- const r=new FileReader();
- r.onload=()=>{
-  try{
-   const d=JSON.parse(r.result);
-   if(!Array.isArray(d.horses)||!Array.isArray(d.history))throw 0;
-   if(!confirm('Återställa backupen? Nuvarande data ersätts.'))return;
-   data=d;load2();data.dismissed=data.dismissed||[];save();render();
-  }catch(e){alert('Filen är inte en giltig backup.')}
- };
- r.readAsText(f);bkFile.value='';
-};
-function load2(){data.settings=Object.assign({checkInt:6,shoeInt:8,notif:false,dark:false},data.settings||{})}
-
- <button class="btn" id="cloudSave">
-☁️ Spara i molnet
+<button class="action-btn">
+➕ Lägg till häst
 </button>
 
-<button class="btn" id="cloudLoad">
-☁️ Hämta från molnet
-</button>
+<h2 class="section-title">📜 Senaste aktivitet</h2>
 
+<div class="timeline-item">
+<div class="timeline-date">1 december 2026</div>
+<div class="timeline-title">✅ Skodd runtom</div>
+<div class="timeline-text">Bella</div>
+</div>
 
- 
-// Inställningar
-setShoe.onchange=()=>{data.settings.shoeInt=Math.max(1,parseInt(setShoe.value)||8);save();render()};
-setDark.onchange=()=>{data.settings.dark=setDark.checked;save();renderSettings()};
-setNotif.onchange=async()=>{
- if(setNotif.checked){
-  if(!('Notification' in window)){alert('Din webbläsare stöder inte notiser.');setNotif.checked=false;return}
-  const p=await Notification.requestPermission();
-  if(p!=='granted'){alert('Notiser är blockerade i webbläsaren.');setNotif.checked=false;return}
-  data.settings.notif=true;notify();
- }else data.settings.notif=false;
- save();
-};
-clearAll.onclick=()=>{
- if(confirm('Rensa ALL data? Detta går inte att ångra.')&&confirm('Är du helt säker?')){
-  data={settings:data.settings,horses:[],history:[],dismissed:[],lastBackup:null};save();render();
- }
-};
-function notify(){
- if(!data.settings.notif||!('Notification' in window)||Notification.permission!=='granted')return;
- const r=reminders();if(!r.length)return;
- try{new Notification('Hovjournal',{body:r.map(x=>`${x.horse} - ${x.txt}`).join('\n')})}catch(e){}
-}
-document.getElementById('cloudSave').onclick = saveToCloud;
-document.getElementById('cloudLoad').onclick = loadFromCloud;
+<div class="timeline-item">
+<div class="timeline-date">28 november 2026</div>
+<div class="timeline-title">🔍 Hovkontroll</div>
+<div class="timeline-text">Storm</div>
+</div>
 
-async function loadFromCloud(){
+</div>
 
-  const { data: cloudData, error } =
-    await supabase
-      .from("hovjournal_backup")
-      .select("*")
-      .eq("user_id","robin")
-      .single();
+<div class="bottom-nav">
 
-  if(error){
-    alert("Ingen backup hittades");
-    return;
-  }
+<div class="nav-item">
+<span class="nav-icon">🏠</span>
+Dashboard
+</div>
 
-  data = cloudData.data;
+<div class="nav-item">
+<span class="nav-icon">🐴</span>
+Hästar
+</div>
 
-  save();
-  render();
+<div class="nav-item">
+<span class="nav-icon">➕</span>
+Ny
+</div>
 
-  alert("✅ Backup återställd");
-}
+<div class="nav-item">
+<span class="nav-icon">📜</span>
+Historik
+</div>
 
-load();
-save();
-render();
-notify();
- 
-</script>
+<div class="nav-item">
+<span class="nav-icon">⚙️</span>
+Inställningar
+</div>
 
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-@2js">\</script>
+</div>
 
-<script>
-const SUPABASE_URL = "https://mrtcqpojaqqqwfvyqqzz.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ob6yF7fTC-ZUAG8Z16c1ZQ__tsG9IIy";
-
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>
-
- 
 </body>
 </html>
