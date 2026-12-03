@@ -420,7 +420,7 @@ const Store = {
         return;
       }
     }catch(e){ console.error("Kunde inte läsa lagring", e); }
-    this.state = this.seed();
+    this.state = this.migrate(this.seed()); // migrate fyller i tombstones m.m.
     this.persist();
   },
 
@@ -761,6 +761,7 @@ const Cloud = {
 
       // Allt nedan (fram till await) körs utan avbrott → inga ändringar förloras
       const st = Store.state;
+      st.tombstones = st.tombstones || [];
       const tombs = [...st.tombstones];
       const tid = { horses:new Set(), events:new Set() };
       tombs.forEach(t => tid[t.table].add(t.id));
