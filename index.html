@@ -390,11 +390,15 @@ function fmtShort(iso){ const d = parseISO(iso); return d.getDate()+" "+MONTHS_S
 
 /* ---------- Händelsetyper ---------- */
 const EVENT_TYPES = {
-  skoning:   { icon:"✅", label:"Skodd runtom" },
-  hovkontroll:{ icon:"🔍", label:"Hovkontroll" },
-  verkning:  { icon:"✂️", label:"Verkning / trimning" },
-  annat:     { icon:"📝", label:"Annat" }
+  skoning:     { icon:"✅", label:"Skodd runtom" },
+  skoning_fram:{ icon:"⬆️", label:"Skodd fram" },
+  skoning_bak: { icon:"⬇️", label:"Skodd bak" },
+  verkning:    { icon:"✂️", label:"Verkad" },
+  hovkontroll: { icon:"🔍", label:"Hovkontroll" },
+  annat:       { icon:"📝", label:"Annat" }
 };
+/* Alla skoningstyper räknas som skoning när nästa skoning beräknas */
+const isShoeing = (type) => type === "skoning" || type === "skoning_fram" || type === "skoning_bak";
 
 /* =====================================================
    STORE – all lagring går via detta lager.
@@ -894,7 +898,7 @@ function intervalDays(horse, kind){
 }
 
 function lastEvent(horseId, type){
-  return Store.sortedEvents(horseId).find(e => e.type === type) || null;
+  return Store.sortedEvents(horseId).find(e => type === "skoning" ? isShoeing(e.type) : e.type === type) || null;
 }
 
 function nextDue(horse, kind){
