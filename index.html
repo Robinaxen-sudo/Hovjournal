@@ -395,7 +395,8 @@ textarea{resize:vertical;min-height:80px;}
 <script>
 /* =====================================================
    HOVJOURNAL
-   Version 2.2.1 – tydligare svar vid testnotis.
+   Version 2.2.2 – visar felet från notisfunktionen.
+   2.2.1 – tydligare svar vid testnotis.
    2.2.0 – hästbilder, kalender, pushnotiser.
    2.1.0 – Supabase (inloggning + RLS), molnsynk
    med sammanslagning (senaste ändring vinner), offline-
@@ -405,7 +406,7 @@ textarea{resize:vertical;min-height:80px;}
    Planerat: –
    ===================================================== */
 
-const APP_VERSION = "2.2.1";
+const APP_VERSION = "2.2.2";
 const STORAGE_KEY = "hovjournal_data";
 const BACKUP_KEY = "hovjournal_backups";
 const SCHEMA = 2;
@@ -1253,7 +1254,18 @@ const Push = {
       if (el) el.textContent = msg;
       toast(r.sent ? "📨 Testnotis skickad" : "Se meddelandet under Notiser");
     }catch(e){
-      toast("⚠️ " + (e.message || "Kunde inte skicka testnotis"));
+      let detail = e.message || "Kunde inte skicka testnotis";
+      try{
+        if (e.context && typeof e.context.json === "function"){
+          const b = await e.context.json();
+          detail = b.error || JSON.stringify(b);
+        } else if (e.name === "FunctionsFetchError"){
+          detail += " – funktionen startar inte eller svarar inte. Kolla Logs i Supabase.";
+        }
+      }catch(_){}
+      const el = $("pushResult");
+      if (el) el.textContent = "⚠️ " + detail;
+      toast("Se meddelandet under Notiser");
     }
   }
 };
