@@ -395,7 +395,8 @@ textarea{resize:vertical;min-height:80px;}
 <script>
 /* =====================================================
    HOVJOURNAL
-   Version 2.2.0 – hästbilder, kalender, pushnotiser.
+   Version 2.2.1 – tydligare svar vid testnotis.
+   2.2.0 – hästbilder, kalender, pushnotiser.
    2.1.0 – Supabase (inloggning + RLS), molnsynk
    med sammanslagning (senaste ändring vinner), offline-
    stöd, backup (export/import + säkerhetskopior).
@@ -404,7 +405,7 @@ textarea{resize:vertical;min-height:80px;}
    Planerat: –
    ===================================================== */
 
-const APP_VERSION = "2.2.0";
+const APP_VERSION = "2.2.1";
 const STORAGE_KEY = "hovjournal_data";
 const BACKUP_KEY = "hovjournal_backups";
 const SCHEMA = 2;
@@ -1184,6 +1185,7 @@ const Push = {
       box.innerHTML = `
         <div class="cloud-status">🔔 Aktiva på den här enheten</div>
         <div class="hint">Du får en påminnelse på morgonen när skoning eller hovkontroll närmar sig, är idag eller är försenad.</div>
+        <div class="hint" id="pushResult" style="color:var(--gold)"></div>
         <div class="btn-row">
           <button class="action-btn" onclick="Push.test()">📨 Skicka testnotis</button>
           <button class="action-btn secondary" onclick="Push.disable()">Stäng av</button>
@@ -1242,7 +1244,14 @@ const Push = {
     try{
       const { data, error } = await Cloud.client.functions.invoke("send-reminders", { body:{ test:true } });
       if (error) throw error;
-      toast(data && data.sent ? "📨 Testnotis skickad" : "Ingen enhet registrerad");
+      const r = data || {};
+      const el = $("pushResult");
+      let msg;
+      if (r.sent) msg = "📨 Testnotis skickad";
+      else if (!r.found) msg = "Funktionen hittade 0 enheter för kontot " + String(r.user || "?").slice(0, 8) + "… (appen är inloggad som " + String(Cloud.user.id).slice(0, 8) + "…).";
+      else msg = "Funktionen hittade " + r.found + " enhet(er), men pushtjänsten nekade: " + (r.errors || []).join(" | ");
+      if (el) el.textContent = msg;
+      toast(r.sent ? "📨 Testnotis skickad" : "Se meddelandet under Notiser");
     }catch(e){
       toast("⚠️ " + (e.message || "Kunde inte skicka testnotis"));
     }
